@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edson Relojoeiro — Catálogo</title>
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --surface: #141922;
+      --card: #19202b;
+      --card-hover: #1f2836;
+      --text: #f4f6f9;
+      --muted: #98a2b3;
+      --gold: #e0b841;
+      --gold-hover: #ecc95a;
+      --gold-bg: rgba(224, 184, 65, 0.12);
+      --border: #283244;
+      --green: #22c55e;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+      line-height: 1.4;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Topo compacto */
+    .top {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-row h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      background: var(--gold-bg);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Filtros compactos */
+    .bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .f-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .f-btn:hover { border-color: var(--gold); }
+    .f-btn.active {
+      background: var(--gold);
+      color: #101216;
+      border-color: var(--gold);
+    }
+
+    .search {
+      flex: 1;
+      min-width: 190px;
+      max-width: 260px;
+    }
+
+    .search input {
+      width: 100%;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .search input:focus { border-color: var(--gold); }
+    .search input::placeholder { color: var(--muted); }
+
+    /* Grade compacta com fotos */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(224, 184, 65, 0.55);
+      background: var(--card-hover);
+    }
+
+    .card.hidden { display: none; }
+
+    .thumb {
+      height: 144px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 8px;
+    }
+
+    .thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .tag-corner {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(12, 15, 20, 0.85);
+      color: var(--gold);
+      border: 1px solid rgba(224, 184, 65, 0.35);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .status-corner {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(12, 15, 20, 0.85);
+      color: var(--green);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .body {
+      padding: 11px 12px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .desc {
+      font-size: 12px;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .foot {
+      padding: 0 12px 12px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 8px;
+      margin-bottom: 8px;
+      border-top: 1px solid var(--border);
+      gap: 6px;
+    }
+
+    .price {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .pix {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+      transition: 0.15s ease;
+    }
+
+    .btn-gold {
+      width: 100%;
+      padding: 8px 10px;
+      background: var(--gold);
+      color: #101216;
+    }
+
+    .btn-gold:hover { background: var(--gold-hover); }
+
+    .btn-ghost {
+      padding: 7px 11px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover { border-color: var(--gold); }
+
+    .empty {
+      display: none;
+      text-align: center;
+      padding: 24px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    .empty.show { display: block; }
+
+    .footer-bar {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer-bar strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <div class="brand-row">
+          <h1>Edson Relojoeiro</h1>
+          <span class="pill">Catálogo</span>
+        </div>
+        <p class="sub">Relógios e serviços de relojoaria • WhatsApp: (82) 99132-3069</p>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-ghost" type="button" onclick="resetAll()">Limpar</button>
+        <a class="btn btn-ghost" href="https://wa.me/5582991323069?text=Ol%C3%A1%20Edson%20Relojoeiro!%20Gostaria%20de%20atendimento." target="_blank" rel="noopener noreferrer">
+          WhatsApp
+        </a>
+      </div>
+    </header>
+
+    <section class="bar" aria-label="Filtros">
+      <div class="filters" id="filters">
+        <button class="f-btn active" type="button" data-filter="all">Todos</button>
+        <button class="f-btn" type="button" data-filter="esportivo">Esportivo</button>
+        <button class="f-btn" type="button" data-filter="classico">Clássico</button>
+        <button class="f-btn" type="button" data-filter="smart">Smart</button>
+        <button class="f-btn" type="button" data-filter="oficina">Oficina</button>
+      </div>
+      <div class="search">
+        <input id="search" type="search" placeholder="Buscar modelo ou serviço..." aria-label="Buscar" />
+      </div>
+    </section>
+
+    <main class="grid" id="grid">
+      <!-- 1. 1.jfif -->
+      <article class="card" data-cat="classico" data-keys="olevs quadrado dourado preto social">
+        <div>
+          <div class="thumb">
+            <span class="tag-corner">Clássico</span>
+            <span class="status-corner">Disponível</span>
+            <img src="1.jfif" alt="Relógio quadrado dourado com mostrador preto e pulseira preta" />
+          </div>
+          <div class="body">
+            <h2 class="title">OLEVS Quadrado Dourado</h2>
+            <p class="desc">Caixa retangular dourada, mostrador preto e pulseira preta.</p>
+          </div>
+        </div>
+        <div class="foot">
+          <div class="price-row">
+            <span class="price">R$ 189,90</span>
+            <span class="pix">R$ 170 Pix</span>
+          </div>
+          <button class="btn btn-gold" type="button" onclick="pedir('OLEVS Quadrado Dourado', 'R$ 189,90')">Pedir no WhatsApp</button>
+        </div>
+      </article>
+
+      <!-- 2. 2.jfif -->
+      <article class="card" data-cat="smart" data-keys="smartwatch rose tela quadrada pulseira clara">
+        <div>
+          <div class="thumb">
+            <span class="tag-corner">Smart</span>
+            <span class="status-corner">Disponível</span>
+            <img src="2.jfif" alt="Smartwatch rosê com pulseira clara" />
+          </div>
+          <div class="body">
+            <h2 class="title">Smartwatch Rosê</h2>
+            <p class="desc">Tela quadrada colorida, caixa rosê e pulseira clara.</p>
+          </div>
+        </div>
+        <div class="foot">
+          <div class="price-row">
+            <span class="price">R$ 249,90</span>
+            <span class="pix">R$ 225 Pix</span>
+          </div>
+          <button class="btn btn-gold" type="button" onclick="pedir('Smartwatch Rosê', 'R$ 249,90')">Pedir no WhatsApp</button>
+        </div>
+      </article>
+
+      <!-- 3. 3.jfif -->
+      <article class="card" data-cat="esportivo" data-keys="esportivo analogico digital cronografo preto marrom">
+        <div>
+          <div class="thumb">
+            <span class="tag-corner">Esportivo</span>
+            <span class="status-corner">Disponível</span>
+            <img src="3.jfif" alt="Relógio esportivo analógico e digital preto e marrom" />
+          </div>
+          <div class="body">
+            <h2 class="title">Esportivo Ana-Digi Sport</h2>
+            <p class="desc">Mostrador duplo analógico e digital, caixa encorpada e pulseira resistente.</p>
+          </div>
+        </div>
+        <div class="foot">
+          <div class="price-row">
+            <span class="price">R$ 149,90</span>
+            <span class="pix">R$ 135 Pix</span>
+          </div>
+          <button class="btn btn-gold" type="button" onclick="pedir('Esportivo Ana-Digi Sport', 'R$ 149,90')">Pedir no WhatsApp</button>
+        </div>
+      </article>
+
+      <!-- 4. 4.jfif -->
+      <article class="card" data-cat="esportivo" data-keys="digital f-91w retro preto alarme cronografo">
+        <div>
+          <div class="thumb">
+            <span class="tag-corner">Esportivo</span>
+            <span class="status-corner">Disponível</span>
+            <img src="4.jfif" alt="Relógio digital preto clássico com alarme e cronógrafo" />
+          </div>
+          <div class="body">
+            <h2 class="title">Digital Clássico F-91W</h2>
+            <p class="desc">Estilo digital preto com alarme, cronógrafo e pulseira em resina.</p>
+          </div>
+        </div>
+        <div class="foot">
+          <div class="price-row">
+            <span class="price">R$ 79,90</span>
+            <span class="pix">R$ 72 Pix</span>
+          </div>
+          <button class="btn btn-gold" type="button" onclick="pedir('Digital Clássico F-91W', 'R$ 79,90')">Pedir no WhatsApp</button>
+        </div>
+      </article>
+
+      <!-- Oficina usando as imagens enviadas -->
+      <article class="card" data-cat="oficina" data-keys="bateria troca oficina">
+        <div>
+          <div class="thumb">
+            <span class="tag-corner">Oficina</span>
+            <span class="status-corner">Na hora</span>
+            <img src="4.jfif" alt="Relógio para serviço de troca de bateria" />
+          </div>
+          <div class="body">
+            <h2 class="title">Troca de Bateria</h2>
+            <p class="desc">Substituição de bateria com teste de funcionamento e vedação.</p>
+          </div>
+        </div>
+        <div class="foot">
+          <div class="price-row">
+            <span class="price">R$ 35,00</span>
+            <span class="pix">Preço base</span>
+          </div>
+          <button class="btn btn-gold" type="button" onclick="pedir('Troca de Bateria', 'R$ 35,00')">Consultar Serviço</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="oficina" data-keys="pulseira ajuste elos troca">
+        <div>
+          <div class="thumb">
+            <span class="tag-corner">Oficina</span>
+            <span class="status-corner">Na hora</span>
+            <img src="1.jfif" alt="Relógio para ajuste ou troca de pulseira" />
+          </div>
+          <div class="body">
+            <h2 class="title">Ajuste / Troca de Pulseira</h2>
+            <p class="desc">Ajuste de elos ou troca de pulseira metálica, couro e borracha.</p>
+          </div>
+        </div>
+        <div class="foot">
+          <div class="price-row">
+            <span class="price">R$ 25,00</span>
+            <span class="pix">Preço base</span>
+          </div>
+          <button class="btn btn-gold" type="button" onclick="pedir('Ajuste / Troca de Pulseira', 'R$ 25,00')">Consultar Serviço</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="oficina" data-keys="revisao limpeza maquina manutencao">
+        <div>
+          <div class="thumb">
+            <span class="tag-corner">Oficina</span>
+            <span class="status-corner">Avaliação</span>
+            <img src="3.jfif" alt="Relógio para revisão e limpeza de máquina" />
+          </div>
+          <div class="body">
+            <h2 class="title">Revisão e Limpeza de Máquina</h2>
+            <p class="desc">Avaliação técnica, limpeza e regulagem de máquina.</p>
+          </div>
+        </div>
+        <div class="foot">
+          <div class="price-row">
+            <span class="price">R$ 90,00</span>
+            <span class="pix">A partir de</span>
+          </div>
+          <button class="btn btn-gold" type="button" onclick="pedir('Revisão e Limpeza de Máquina', 'a partir de R$ 90,00')">Solicitar Avaliação</button>
+        </div>
+      </article>
+    </main>
+
+    <div class="empty" id="empty">Nenhum item encontrado.</div>
+
+    <footer class="footer-bar">
+      <div><strong>Edson Relojoeiro</strong> • Catálogo com fotos e preços</div>
+      <div id="statusMsg">Toque em um item para pedir no WhatsApp</div>
+    </footer>
+  </div>
+
+  <script>
+    const ZAP = "5582991323069";
+    const btns = document.querySelectorAll(".f-btn");
+    const cards = document.querySelectorAll(".card");
+    const search = document.getElementById("search");
+    const empty = document.getElementById("empty");
+    const statusMsg = document.getElementById("statusMsg");
+    let catAtual = "all";
+
+    function filtrar() {
+      const q = search.value.trim().toLowerCase();
+      let visiveis = 0;
+
+      cards.forEach((c) => {
+        const matchCat = catAtual === "all" || c.dataset.cat === catAtual;
+        const matchText = !q || c.dataset.keys.includes(q) || c.innerText.toLowerCase().includes(q);
+        const show = matchCat && matchText;
+        c.classList.toggle("hidden", !show);
+        if (show) visiveis++;
+      });
+
+      empty.classList.toggle("show", visiveis === 0);
+    }
+
+    btns.forEach((b) => {
+      b.addEventListener("click", () => {
+        btns.forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        catAtual = b.dataset.filter;
+        filtrar();
+      });
+    });
+
+    search.addEventListener("input", filtrar);
+
+    function resetAll() {
+      catAtual = "all";
+      search.value = "";
+      btns.forEach((b) => b.classList.toggle("active", b.dataset.filter === "all"));
+      filtrar();
+    }
+
+    function pedir(nome, preco) {
+      const texto = `Olá Edson Relojoeiro! Tenho interesse em: ${nome} (${preco}).`;
+      statusMsg.innerHTML = `Abrindo WhatsApp: <strong>${nome}</strong>`;
+      window.open(`https://wa.me/${ZAP}?text=${encodeURIComponent(texto)}`, "_blank", "noopener,noreferrer");
+    }
+  </script>
+</body>
+</html>
